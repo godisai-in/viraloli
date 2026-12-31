@@ -4,8 +4,10 @@ const router = express.Router();
 const { imageUpload, videoUpload } = require("../middleware/uploadHandler");
 const uploadController = require("../controllers/uploadController");
 const protectRoute = require("../middleware/protectRoute");
+const authorizeRoles = require("../middleware/authorizeRoute");
 
 router.use(protectRoute);
+router.use(authorizeRoles("admin"));
 
 router.post(
     "/unit/:unitNumber",
